@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinguaAI | AI Language Translator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌐 LinguaAI</h1>
+
+    <p class="subtitle">
+        AI Powered Language Translation using Flask, Google Translate & Google Text-to-Speech
+    </p>
+
+    <textarea
+        id="inputText"
+        maxlength="5000"
+        placeholder="Type or paste your text here..."></textarea>
+
+    <div class="counter">
+        <span id="characterCount">0 / 5000 Characters</span>
+    </div>
+
+    <div class="languages">
+
+        <select id="source">
+
+            <option value="auto">🌐 Auto Detect</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="hi">🇮🇳 Hindi</option>
+            <option value="fr">🇫🇷 French</option>
+            <option value="es">🇪🇸 Spanish</option>
+
+        </select>
+
+        <span>⇄</span>
+
+        <select id="target">
+
+            <option value="hi">🇮🇳 Hindi</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="fr">🇫🇷 French</option>
+            <option value="es">🇪🇸 Spanish</option>
+
+        </select>
+
+        <button onclick="swapLanguages()">
+
+            <i class="fa-solid fa-right-left"></i>
+
+        </button>
+
+    </div>
+
+    <button
+        id="translateBtn"
+        class="translate-btn"
+        onclick="translateText()">
+
+        <i class="fa-solid fa-language"></i>
+
+        Translate
+
+    </button>
+
+    <div
+        id="loading"
+        class="loading">
+
+        <div class="spinner"></div>
+
+        <p>Translating...</p>
+
+    </div>
+
+    <h3 class="output-title">
+
+        Translation
+
+    </h3>
+
+    <div id="output">
+
+        Your translated text will appear here.
+
+    </div>
+
+    <p id="detectedLang"></p>
+
+    <div class="action-buttons">
+
+        <button onclick="copyText()">
+
+            <i class="fa-regular fa-copy"></i>
+
+            Copy
+
+        </button>
+
+        <button
+            id="speakBtn"
+            onclick="speakText(event)">
+
+            <i class="fa-solid fa-volume-high"></i>
+
+            Speak
+
+        </button>
+
+        <button onclick="clearAll()">
+
+            <i class="fa-solid fa-trash"></i>
+
+            Clear
+
+        </button>
+
+    </div>
+
+    <footer>
+
+        Made with ❤️ using Flask, Google Translate & gTTS
+
+    </footer>
+
+</div>
+
+<div
+    id="toast"
+    class="toast">
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
