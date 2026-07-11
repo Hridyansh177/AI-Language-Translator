@@ -41,11 +41,11 @@ This application allows users to translate text between multiple languages, auto
 
 ### Home Screen
 
-![Home](screenshots/home.png)
+![Home](screenshots/home.jpg)
 
 ### Translation Example
 
-![Translation](screenshots/translation.png)
+![Translation](screenshots/translation2.jpg)
 
 ---
 
